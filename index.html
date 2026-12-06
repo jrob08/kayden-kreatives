@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kayden Kreatives | Custom Banners, Canvas Art &amp; Pins in Katy, TX</title>
+<meta name="description" content="Hand-painted custom banners, canvas art and pins for birthdays, graduations, showers and more. Based in Katy, TX.">
+<link rel="icon" href="images/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --pink: #e5a0c6;
+    --pink-soft: #fbeef6;
+    --pink-mid: #f5d6e7;
+    --orchid: #c271b8;
+    --orchid-dark: #9c4d93;
+    --ink: #2b2230;
+    --ink-soft: #5d5162;
+    --white: #ffffff;
+    --radius: 22px;
+    --script: "Dancing Script", "Brush Script MT", cursive;
+    --body: Verdana, Geneva, Tahoma, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--body);
+    color: var(--ink);
+    background: var(--white);
+    line-height: 1.7;
+    font-size: 15px;
+  }
+  img { max-width: 100%; display: block; }
+  a { color: inherit; }
+  h1, h2, h3 { font-family: var(--script); font-weight: 700; line-height: 1.15; }
+  h1 { font-size: clamp(3rem, 7vw, 5.2rem); }
+  h2 { font-size: clamp(2.4rem, 5vw, 3.4rem); margin-bottom: .4em; }
+  h3 { font-size: 2rem; margin-bottom: .3em; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+  section { padding: 88px 0; }
+  .eyebrow {
+    display: inline-block; font-size: .75rem; letter-spacing: .18em;
+    text-transform: uppercase; color: var(--orchid-dark); font-weight: bold; margin-bottom: 10px;
+  }
+  .lead { color: var(--ink-soft); max-width: 620px; }
+  .center { text-align: center; }
+  .center .lead { margin: 0 auto; }
+
+  /* Buttons */
+  .btn {
+    display: inline-block; text-decoration: none; font-family: var(--body);
+    font-size: .85rem; font-weight: bold; letter-spacing: .06em; text-transform: uppercase;
+    padding: 14px 28px; border-radius: 999px; transition: transform .15s, box-shadow .15s, background .15s;
+  }
+  .btn-primary { background: var(--orchid); color: var(--white); box-shadow: 0 6px 18px rgba(194,113,184,.35); }
+  .btn-primary:hover { background: var(--orchid-dark); transform: translateY(-2px); }
+  .btn-ghost { background: var(--white); color: var(--ink); border: 2px solid var(--pink); }
+  .btn-ghost:hover { border-color: var(--orchid); transform: translateY(-2px); }
+  .btn:focus-visible, .nav a:focus-visible { outline: 3px solid var(--orchid-dark); outline-offset: 3px; }
+
+  /* Header */
+  header {
+    position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,.92);
+    backdrop-filter: blur(8px); border-bottom: 1px solid var(--pink-mid);
+  }
+  .nav { display: flex; align-items: center; justify-content: space-between; height: 76px; }
+  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+  .brand img { width: 52px; height: 52px; }
+  .brand span { font-family: var(--script); font-size: 1.8rem; font-weight: 700; }
+  .nav ul { display: flex; list-style: none; gap: 28px; align-items: center; }
+  .nav ul a { text-decoration: none; font-size: .88rem; color: var(--ink-soft); }
+  .nav ul a:hover { color: var(--orchid-dark); }
+  .nav ul .btn { color: var(--white); padding: 10px 20px; font-size: .78rem; }
+  .menu-toggle { display: none; background: none; border: 0; font-size: 1.7rem; cursor: pointer; color: var(--ink); }
+
+  /* Hero */
+  .hero {
+    background:
+      radial-gradient(circle at 85% 20%, var(--pink-mid) 0, transparent 40%),
+      radial-gradient(circle at 10% 90%, var(--pink-mid) 0, transparent 35%),
+      var(--pink-soft);
+    padding: 80px 0 96px;
+  }
+  .hero-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 56px; align-items: center; }
+  .hero p.lead { font-size: 1.05rem; margin: 18px 0 32px; }
+  .hero .actions { display: flex; flex-wrap: wrap; gap: 14px; }
+  .hero-logo { position: relative; }
+  .hero-logo img {
+    width: 100%; max-width: 400px; margin: 0 auto; border-radius: 50%;
+    box-shadow: 0 24px 60px rgba(156,77,147,.22); background: var(--white);
+  }
+  .tag {
+    position: absolute; background: var(--white); border-radius: 999px; padding: 8px 16px;
+    font-size: .8rem; box-shadow: 0 8px 20px rgba(0,0,0,.08); white-space: nowrap;
+  }
+  .tag.t1 { top: 8%; left: -4%; }
+  .tag.t2 { bottom: 10%; right: -2%; }
+  .location { margin-top: 26px; font-size: .85rem; color: var(--ink-soft); }
+
+  /* Services */
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; margin-top: 48px; }
+  .card {
+    background: var(--white); border: 2px solid var(--pink-mid); border-radius: var(--radius);
+    padding: 34px 28px; display: flex; flex-direction: column; transition: transform .2s, border-color .2s;
+  }
+  .card:hover { transform: translateY(-4px); border-color: var(--pink); }
+  .card .icon {
+    width: 64px; height: 64px; border-radius: 50%; background: var(--pink-soft);
+    display: grid; place-items: center; font-size: 1.8rem; margin-bottom: 18px;
+  }
+  .card p { color: var(--ink-soft); font-size: .92rem; }
+  .card ul { margin: 14px 0 24px 18px; color: var(--ink-soft); font-size: .88rem; }
+  .prices { background: var(--pink-soft); border-radius: 14px; padding: 12px 16px; margin: -8px 0 24px; }
+  .prices div { display: flex; justify-content: space-between; font-size: .88rem; padding: 4px 0; }
+  .prices div + div { border-top: 1px dashed var(--pink); }
+  .prices b { color: var(--orchid-dark); }
+  .card .btn { align-self: flex-start; margin-top: auto; }
+
+  /* Special */
+  .special { background: var(--ink); color: var(--white); }
+  .special-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 56px; align-items: center; }
+  .special img { border-radius: var(--radius); width: 100%; max-height: 460px; object-fit: cover; object-position: top; }
+  .special .eyebrow { color: var(--pink); }
+  .special p { color: #e8dbe6; }
+  .price { font-family: var(--script); font-size: 4rem; color: var(--pink); line-height: 1; margin: 18px 0 26px; }
+  .price small { font-family: var(--body); font-size: .9rem; color: #e8dbe6; margin-left: 8px; }
+
+  /* Gallery */
+  .gallery-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 44px; }
+  .gallery-grid figure, .gallery-cta {
+    position: relative; overflow: hidden; border-radius: 18px; background: var(--pink-soft);
+    aspect-ratio: 3 / 4; cursor: zoom-in;
+  }
+  .gallery-grid img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
+  .gallery-cta {
+    cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; padding: 24px; text-decoration: none; border: 2px dashed var(--pink);
+    transition: background .2s, border-color .2s;
+  }
+  .gallery-cta:hover { background: var(--pink-mid); border-color: var(--orchid); }
+  .gallery-cta strong { font-family: var(--script); font-size: 2.1rem; line-height: 1.1; margin-bottom: 10px; }
+  .gallery-cta span { font-size: .85rem; color: var(--ink-soft); }
+  .gallery-cta em { font-style: normal; margin-top: 16px; font-size: .78rem; font-weight: bold; letter-spacing: .06em; text-transform: uppercase; color: var(--orchid-dark); }
+  .gallery-grid figure:hover img { transform: scale(1.04); }
+  .gallery-grid figcaption {
+    position: absolute; left: 12px; bottom: 12px; background: rgba(255,255,255,.92);
+    border-radius: 999px; padding: 4px 14px; font-size: .75rem;
+  }
+  .lightbox { border: 0; padding: 0; background: transparent; max-width: 92vw; max-height: 92vh; margin: auto; }
+  .lightbox::backdrop { background: rgba(43,34,48,.85); }
+  .lightbox img { max-width: 92vw; max-height: 84vh; border-radius: 14px; display: block; }
+  .lightbox p { color: #fff; text-align: center; margin-top: 10px; font-size: .9rem; }
+  .lightbox button {
+    position: fixed; top: 18px; right: 22px; background: #fff; border: 0; border-radius: 50%;
+    width: 42px; height: 42px; font-size: 1.4rem; cursor: pointer; color: var(--ink);
+  }
+  .gallery-more { margin-top: 36px; }
+
+  /* About */
+  .about {
+    display: grid; grid-template-columns: .7fr 1.3fr; gap: 56px; align-items: center;
+    background: var(--white); border: 2px solid var(--pink-mid); border-radius: 32px; padding: 56px;
+  }
+  .about-img { position: relative; max-width: 340px; margin: 0 auto; width: 100%; }
+  .about-img img {
+    width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 24px;
+    box-shadow: 0 18px 44px rgba(156,77,147,.22); border: 6px solid var(--white);
+  }
+  .about-img .about-badge {
+    position: absolute; width: 96px; height: 96px; right: -22px; bottom: -22px;
+    border-radius: 50%; aspect-ratio: 1; border: 4px solid var(--white);
+  }
+  .about p { color: var(--ink-soft); margin-bottom: 14px; }
+  .about .signoff { font-family: var(--script); font-size: 2rem; color: var(--orchid-dark); margin: 6px 0 0; }
+  @media (max-width: 920px) {
+    .about { grid-template-columns: 1fr; padding: 36px 26px; gap: 28px; }
+    .about-img { max-width: 260px; }
+    .about-img .about-badge { width: 76px; height: 76px; right: -14px; bottom: -14px; }
+  }
+
+  /* How to order */
+  .how { background: var(--pink-soft); }
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; margin-top: 48px; counter-reset: step; }
+  .step { background: var(--white); border-radius: var(--radius); padding: 30px 24px; position: relative; }
+  .step::before {
+    counter-increment: step; content: counter(step);
+    font-family: var(--script); font-size: 2.6rem; color: var(--orchid); font-weight: 700; line-height: 1;
+    display: block; margin-bottom: 10px;
+  }
+  .step h4 { font-size: .95rem; margin-bottom: 6px; }
+  .step p { font-size: .86rem; color: var(--ink-soft); }
+  .notice {
+    margin-top: 40px; background: var(--white); border-left: 6px solid var(--orchid);
+    border-radius: 14px; padding: 22px 26px; display: flex; gap: 16px; align-items: flex-start;
+  }
+  .notice span { font-size: 1.6rem; line-height: 1; }
+  .notice p { font-size: .92rem; color: var(--ink-soft); }
+  .notice strong { color: var(--ink); }
+
+  /* Need list */
+  .need-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+  .checklist { list-style: none; display: grid; gap: 14px; }
+  .checklist li {
+    background: var(--pink-soft); border-radius: 14px; padding: 14px 18px 14px 50px;
+    position: relative; font-size: .9rem;
+  }
+  .checklist li::before {
+    content: "\2713"; position: absolute; left: 16px; top: 13px; width: 22px; height: 22px;
+    border-radius: 50%; background: var(--orchid); color: var(--white); font-size: .75rem;
+    display: grid; place-items: center; font-weight: bold;
+  }
+  .checklist li b { display: block; }
+  .checklist li em { font-style: normal; color: var(--ink-soft); font-size: .82rem; }
+
+  /* CTA */
+  .cta {
+    background: linear-gradient(135deg, var(--pink) 0%, var(--orchid) 100%); color: var(--white);
+    border-radius: 32px; padding: 64px 32px; text-align: center; margin: 0 24px;
+  }
+  .cta p { max-width: 560px; margin: 0 auto 30px; }
+  .cta .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
+  .cta .btn-ghost { border-color: var(--white); }
+
+  /* Footer */
+  footer { padding: 56px 0 40px; text-align: center; color: var(--ink-soft); font-size: .85rem; }
+  footer .brand { justify-content: center; margin-bottom: 14px; }
+  footer .links { display: flex; justify-content: center; gap: 22px; flex-wrap: wrap; margin: 14px 0 22px; }
+  footer .links a { text-decoration: none; color: var(--orchid-dark); font-weight: bold; }
+  footer .links a:hover { text-decoration: underline; }
+
+  /* Responsive */
+  @media (max-width: 920px) {
+    .hero-grid, .special-grid, .need-grid { grid-template-columns: 1fr; }
+    .hero-logo { order: -1; max-width: 300px; margin: 0 auto; }
+    .tag { display: none; }
+    .cards { grid-template-columns: 1fr; }
+    .gallery-grid { grid-template-columns: repeat(3, 1fr); }
+    .steps { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 760px) {
+    .menu-toggle { display: block; }
+    .nav ul {
+      display: none; position: absolute; top: 76px; left: 0; right: 0; flex-direction: column;
+      background: var(--white); padding: 20px; gap: 18px; border-bottom: 1px solid var(--pink-mid);
+    }
+    .nav ul.open { display: flex; }
+    section { padding: 64px 0; }
+  }
+  @media (max-width: 520px) {
+    .steps { grid-template-columns: 1fr; }
+    .gallery-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .gallery-grid figcaption { font-size: .68rem; padding: 3px 10px; left: 8px; bottom: 8px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; scroll-behavior: auto !important; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap nav" aria-label="Main">
+    <a href="#top" class="brand"><img src="images/logo.png" alt="Kayden Kreatives logo"><span>Kayden Kreatives</span></a>
+    <button class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">&#9776;</button>
+    <ul id="nav-links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#how">How to Order</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="#order" class="btn btn-primary">Order Now</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">Hand-painted in Katy, TX</span>
+        <h1>Custom art for your biggest moments</h1>
+        <p class="lead">Kayden Kreatives makes hand-painted custom banners, canvas art and pins for birthdays, graduations, showers, college send-offs and every celebration in between. Tell us your vision and we'll bring it to life.</p>
+        <div class="actions">
+          <a href="#order" class="btn btn-primary">Start your order</a>
+          <a href="#gallery" class="btn btn-ghost">See our work</a>
+        </div>
+        <p class="location">&#128205; Katy, TX &nbsp;&middot;&nbsp; &#127912; Banners &middot; Canvas &middot; Pins</p>
+      </div>
+      <div class="hero-logo">
+        <img src="images/logo.png" alt="Kayden Kreatives paintbrush logo">
+        <div class="tag t1">&#127880; Birthdays &amp; Showers</div>
+        <div class="tag t2">&#127891; Grad &amp; College</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="wrap center">
+      <span class="eyebrow">What we make</span>
+      <h2>Banners, Canvas &amp; Pins</h2>
+      <p class="lead">Every piece is painted by hand and made just for you, with your words, your colors and your vibe.</p>
+    </div>
+    <div class="wrap cards">
+      <article class="card">
+        <div class="icon" aria-hidden="true">&#127881;</div>
+        <h3>Custom Banners</h3>
+        <p>Big, bold, hand-painted banners that make any party, game day or celebration pop in photos.</p>
+        <ul>
+          <li>Birthdays &amp; milestones</li>
+          <li>Graduations &amp; senior nights</li>
+          <li>Weddings &amp; baby showers</li>
+          <li>Holiday banners</li>
+        </ul>
+        <div class="prices">
+          <div><span>Medium</span><b>$40</b></div>
+          <div><span>Large</span><b>$50</b></div>
+          <div><span>Delivery</span><b>+$10</b></div>
+        </div>
+        <a class="btn btn-primary" href="https://docs.google.com/forms/d/e/1FAIpQLSdhhr0OTr2G-8R4HGztGn84CSx4545DhLZ4CzvEMhQQAwA2gw/viewform" target="_blank" rel="noopener">Banner order form</a>
+      </article>
+      <article class="card">
+        <div class="icon" aria-hidden="true">&#128444;&#65039;</div>
+        <h3>Canvas Art</h3>
+        <p>Custom painted canvases to keep forever. Perfect for dorm rooms, gifts and keepsakes.</p>
+        <ul>
+          <li>College &amp; team themes</li>
+          <li>Personal &amp; name pieces</li>
+          <li>Birthday &amp; graduation gifts</li>
+          <li>Baby shower keepsakes</li>
+        </ul>
+        <a class="btn btn-primary" href="https://docs.google.com/forms/d/e/1FAIpQLSd5CSneMh4J097qdNX5zMefeHbGBiN1SVNPTi0pT6tI4bpq6Q/viewform" target="_blank" rel="noopener">Canvas order form</a>
+      </article>
+      <article class="card">
+        <div class="icon" aria-hidden="true">&#128204;</div>
+        <h3>Custom Pins</h3>
+        <p>Fun, personalized pins to wear, gift or hand out. Great for game days, spirit wear and parties.</p>
+        <ul>
+          <li>Homecoming &amp; spirit pins</li>
+          <li>Party favors</li>
+          <li>Matching group sets</li>
+          <li>Your own design</li>
+        </ul>
+        <a class="btn btn-primary" href="https://docs.google.com/forms/d/e/1FAIpQLSftFYUP7k9kgBpBAtrBj10Z1HIVpQgEmjdfGZcOVhinCOW7tg/viewform" target="_blank" rel="noopener">Pins order form</a>
+      </article>
+    </div>
+  </section>
+
+  <!-- SPECIAL -->
+  <section class="special">
+    <div class="wrap special-grid">
+      <img src="images/senior.jpg" alt="Senior Bundle flyer showing a hand-painted college banner and canvas">
+      <div>
+        <span class="eyebrow">Featured deal</span>
+        <h2>Senior Bundle</h2>
+        <p>Celebrate your grad with a hand-painted custom banner <strong>and</strong> a matching canvas, styled for their college, school colors or favorite theme. A perfect pair for grad parties, decision day and dorm move-in.</p>
+        <div class="price">$75 <small>special price &middot; available through graduation!</small></div>
+        <p style="margin:-14px 0 26px;font-size:.85rem">Delivery available for +$10.</p>
+        <a href="#order" class="btn btn-primary">Order a Senior Bundle</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="gallery">
+    <div class="wrap center">
+      <span class="eyebrow">Recent work</span>
+      <h2>From our paint table</h2>
+      <p class="lead">A peek at some of the custom pieces we've made for our customers.</p>
+    </div>
+    <div class="wrap gallery-grid">
+      <figure><img src="images/gallery/reina.jpg" alt="Reina's 20th birthday banner with leopard print, cherries and bows" loading="lazy"><figcaption>Reina's 20th</figcaption></figure>
+      <figure><img src="images/gallery/michelle.jpg" alt="Happy 17th Michelle banner with baby blue stripes and a white lace border" loading="lazy"><figcaption>Michelle's 17th</figcaption></figure>
+      <figure><img src="images/gallery/joseline.jpg" alt="Joseline turns 20 banner with pink gingham, bows, stars and a birthday cake" loading="lazy"><figcaption>Joseline turns 20</figcaption></figure>
+      <figure><img src="images/gallery/little-rookie.jpg" alt="A Little Rookie Is On The Way football-themed baby shower banner for Baby Hudson" loading="lazy"><figcaption>Baby shower</figcaption></figure>
+      <figure><img src="images/gallery/freshly-graduated.jpg" alt="Freshly Graduated banner with lemons and pink flowers for Mallory and Caitlin" loading="lazy"><figcaption>Graduation</figcaption></figure>
+      <figure><img src="images/gallery/oh-deere.jpg" alt="Oh Deere! green tractor banner for Miles and Noah's 3rd birthday" loading="lazy"><figcaption>Kids' 3rd birthday</figcaption></figure>
+      <figure><img src="images/gallery/olivia.jpg" alt="Spotted Turning 18 banner with black polka dots and a bow for Olivia's 18th birthday" loading="lazy"><figcaption>Olivia's 18th</figcaption></figure>
+      <figure><img src="images/gallery/seniors.jpg" alt="We Love Our Seniors volleyball senior sign-out banner with handprint volleyballs" loading="lazy"><figcaption>Senior night</figcaption></figure>
+      <figure><img src="images/gallery/kimberly.jpg" alt="Ooh la la! Kimberly Turns 8 banner with pastel stripes, bows, a crown and candles" loading="lazy"><figcaption>Kimberly turns 8</figcaption></figure>
+      <figure><img src="images/gallery/by-the-sea.jpg" alt="Twenty Three by the Sea banner with pearls, seashells and a starfish" loading="lazy"><figcaption>23rd birthday</figcaption></figure>
+      <figure><img src="images/gallery/welcome-back.jpg" alt="Welcome Back Students banner in navy and gold for the Freeman Golden Eagles" loading="lazy"><figcaption>School spirit</figcaption></figure>
+      <a class="gallery-cta" href="#order"><strong>Your banner here!</strong><span>Tell us your idea and we'll paint something just for you.</span><em>Start your order &rarr;</em></a>
+    </div>
+    <dialog class="lightbox" aria-label="Enlarged photo">
+      <button type="button" aria-label="Close">&times;</button>
+      <img src="" alt="">
+      <p></p>
+    </dialog>
+    <div class="wrap center gallery-more">
+      <a class="btn btn-ghost" href="https://www.instagram.com/kayden_kreatives/" target="_blank" rel="noopener">See more on Instagram</a>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" style="padding-top:0">
+    <div class="wrap">
+      <div class="about">
+        <div class="about-img">
+          <img src="images/kayden.jpg" alt="Kayden, the artist behind Kayden Kreatives, smiling outdoors" loading="lazy">
+          <img class="about-badge" src="images/logo.png" alt="" loading="lazy">
+        </div>
+        <div>
+          <span class="eyebrow">Meet the artist</span>
+          <h2>Hi, I'm Kayden!</h2>
+          <p>I'm the girl behind Kayden Kreatives! I'm a creative at heart who has always loved all things art, design, and celebrating life's special moments.</p>
+          <p>When I'm not painting banners, you can usually find me spending time with friends and family, shopping, going to concerts, or finding new inspiration for my next creative project. I've always loved putting together little details that make an event feel extra special, and painting banners has become one of my favorite ways to share that creativity with others.</p>
+          <p>I'm so thankful for everyone who chooses to support my little business. Every order, share, and recommendation means more than you know! I can't wait to be a small part of your next event!</p>
+          <p class="signoff">xoxo, Kayden &#128150;</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW TO ORDER -->
+  <section id="how" class="how">
+    <div class="wrap center">
+      <span class="eyebrow">Easy as 1, 2, 3, 4</span>
+      <h2>How to order</h2>
+      <p class="lead">Ordering takes just a few minutes. Pick what you want, fill out the form, and we'll handle the rest.</p>
+    </div>
+    <div class="wrap">
+      <div class="steps">
+        <div class="step"><h4>Choose your piece</h4><p>Pick a banner, canvas or pins. Want more than one? Fill out a form for each.</p></div>
+        <div class="step"><h4>Fill out the form</h4><p>Share your event, date, text, colors and style. Upload any inspiration pics!</p></div>
+        <div class="step"><h4>We confirm details</h4><p>We'll reach out to go over your design, pricing and pickup or delivery.</p></div>
+        <div class="step"><h4>Celebrate!</h4><p>Your hand-painted piece is ready in time for your big day.</p></div>
+      </div>
+      <div class="notice">
+        <span aria-hidden="true">&#128339;</span>
+        <p><strong>Please allow at least 7 days</strong> from your order date to your event date to guarantee on-time delivery. Short on time? <strong>Rush orders may be available for an extra $15.</strong> Just ask!</p>
+      </div>
+      <div class="notice" style="margin-top:16px">
+        <span aria-hidden="true">&#128184;</span>
+        <p><strong>Payment:</strong> We accept <strong>Venmo</strong> (<a href="https://venmo.com/u/KaydenRob08" target="_blank" rel="noopener">@KaydenRob08</a>). &nbsp;<strong>Delivery:</strong> available for <strong>+$10</strong>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHAT WE NEED -->
+  <section>
+    <div class="wrap need-grid">
+      <div>
+        <span class="eyebrow">Before you start</span>
+        <h2>What you'll need for the form</h2>
+        <p class="lead">Have these details ready and your order will fly through. The more you share, the closer we can get to exactly what you're picturing.</p>
+      </div>
+      <ul class="checklist">
+        <li><b>The event or theme</b><em>Birthday, graduation, college, wedding, baby shower or something else</em></li>
+        <li><b>Your date</b><em>When you need your banner or canvas by</em></li>
+        <li><b>The text</b><em>Exactly what you want it to say, spelled the way you want it</em></li>
+        <li><b>Color preferences</b><em>Favorite colors, school colors or party theme colors</em></li>
+        <li><b>Style or vibe</b><em>Fun, elegant, sporty, girly, rustic... you name it</em></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- CTA / ORDER -->
+  <section id="order" style="padding-top:0">
+    <div class="cta">
+      <h2>Ready to order?</h2>
+      <p>Choose the order form for your piece and fill it out. We can't wait to create something special for you!</p>
+      <div class="actions">
+        <a class="btn btn-ghost" href="https://docs.google.com/forms/d/e/1FAIpQLSdhhr0OTr2G-8R4HGztGn84CSx4545DhLZ4CzvEMhQQAwA2gw/viewform" target="_blank" rel="noopener">&#127881; Banner form</a>
+        <a class="btn btn-ghost" href="https://docs.google.com/forms/d/e/1FAIpQLSd5CSneMh4J097qdNX5zMefeHbGBiN1SVNPTi0pT6tI4bpq6Q/viewform" target="_blank" rel="noopener">&#128444;&#65039; Canvas form</a>
+        <a class="btn btn-ghost" href="https://docs.google.com/forms/d/e/1FAIpQLSftFYUP7k9kgBpBAtrBj10Z1HIVpQgEmjdfGZcOVhinCOW7tg/viewform" target="_blank" rel="noopener">&#128204; Pins form</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <a href="#top" class="brand"><img src="images/logo.png" alt=""><span>Kayden Kreatives</span></a>
+    <p>Custom banners, canvas art &amp; pins &middot; Katy, TX</p>
+    <div class="links">
+      <a href="https://www.instagram.com/kayden_kreatives/" target="_blank" rel="noopener">Instagram @kayden_kreatives</a>
+      <a href="https://linktr.ee/kaydenleighrob28" target="_blank" rel="noopener">Order forms</a>
+    </div>
+    <p>Payment via Venmo <a href="https://venmo.com/u/KaydenRob08" target="_blank" rel="noopener">@KaydenRob08</a> &middot; Delivery +$10</p>
+    <p>Questions? Send us a DM on Instagram!</p>
+    <p style="margin-top:18px;font-size:.75rem">&copy; <span id="yr">2026</span> Kayden Kreatives. All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+  const toggle = document.querySelector('.menu-toggle');
+  const links = document.getElementById('nav-links');
+  toggle.addEventListener('click', () => {
+    const open = links.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open);
+  });
+  links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    links.classList.remove('open'); toggle.setAttribute('aria-expanded', false);
+  }));
+  const lb = document.querySelector('.lightbox');
+  document.querySelectorAll('.gallery-grid figure').forEach(f => {
+    f.tabIndex = 0;
+    const open = () => {
+      const img = f.querySelector('img');
+      lb.querySelector('img').src = img.src; lb.querySelector('img').alt = img.alt;
+      lb.querySelector('p').textContent = f.querySelector('figcaption').textContent;
+      lb.showModal();
+    };
+    f.addEventListener('click', open);
+    f.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+  });
+  lb.addEventListener('click', e => { if (e.target === lb || e.target.tagName === 'BUTTON') lb.close(); });
+  document.getElementById('yr').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
